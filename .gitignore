@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.log
+slack-mcp-debug.log
+.DS_Store
+
+.cursor/mcp.json

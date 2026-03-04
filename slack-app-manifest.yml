@@ -1,0 +1,40 @@
+# Slack app manifest for Slack MCP (Cursor Remote Agent).
+# Import at https://api.slack.com/apps → Create New App → From an app manifest.
+# After import: enable Socket Mode and create an App-level token (connections:write), then install the app.
+# Interactivity is enabled for radio-button options (no Request URL needed when Socket Mode is on).
+
+_metadata:
+  major_version: 1
+  minor_version: 1
+
+display_information:
+  name: Cursor Remote Agent
+  description: Pipes Cursor agent questions to Slack so you can reply from anywhere.
+  background_color: "#2c2d30"
+
+features:
+  bot_user:
+    display_name: Cursor Remote Agent
+    always_online: false
+
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+      - im:read
+      - im:write
+      - im:history
+      - groups:read
+      - groups:history
+      - channels:read
+      - channels:history
+
+settings:
+  socket_mode_enabled: true
+  interactivity:
+    is_enabled: true
+  event_subscriptions:
+    bot_events:
+      - message.im
+      - message.groups
+      - message.channels
